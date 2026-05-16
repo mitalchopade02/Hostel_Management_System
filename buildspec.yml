@@ -1,0 +1,28 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 18
+    commands:
+      - echo "Installing backend dependencies..."
+      - cd $CODEBUILD_SRC_DIR/backend && npm install
+      - echo "Installing frontend dependencies..."
+      - cd $CODEBUILD_SRC_DIR/fronted && npm install
+  build:
+    commands:
+      - echo "Building frontend..."
+      - cd $CODEBUILD_SRC_DIR/fronted && npm run build
+
+artifacts:
+  secondary-artifacts:
+    FrontendArtifact:
+      base-directory: fronted/dist
+      files:
+        - '**/*'
+    BackendArtifact:
+      base-directory: .
+      files:
+        - 'backend/**/*'
+        - 'scripts/**/*'
+        - 'appspec.yml'
